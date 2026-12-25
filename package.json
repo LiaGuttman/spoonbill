@@ -1,0 +1,1 @@
+{ "name": "spoonbill", "private": true, "scripts": { "check": "node tools/check.js", "build": "python3 build.py" }, "devDependencies": { "acorn": "^8.0.0", "acorn-walk": "^8.0.0" } }

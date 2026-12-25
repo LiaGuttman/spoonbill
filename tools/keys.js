@@ -1,0 +1,5 @@
+const a=require('acorn'),w=require('acorn-walk'),fs=require('fs');const K=new Set();
+const ast=a.parse(fs.readFileSync(__dirname+'/../src/app.js','utf8'),{ecmaVersion:'latest'});
+const lits=n=>{if(n.type==='Literal'&&typeof n.value==='string')K.add(n.value);if(n.type==='ConditionalExpression'){lits(n.consequent);lits(n.alternate)}if(n.type==='LogicalExpression'){lits(n.left);lits(n.right)}};
+w.simple(ast,{TaggedTemplateExpression(n){if(n.tag.name==='TR')K.add(n.quasi.quasis.map((q,i)=>q.value.cooked+(i<n.quasi.quasis.length-1?`{${i}}`:'')).join(''))},CallExpression(n){if(n.callee.name==='tr')lits(n.arguments[0]);if(n.callee.name==='pl'){const o=n.arguments[1],m=n.arguments[2];if(o.type==='Literal'){K.add(o.value);K.add(m?m.value:o.value+'s')}}},VariableDeclarator(n){if(n.id.name==='SQ')n.init.elements.forEach(e=>{K.add(e.elements[0].value);if(e.elements[4])K.add(e.elements[4].value)});if(n.id.name==='TERR')n.init.elements.forEach(e=>K.add(e.elements[1].value))}});
+module.exports=K; if(require.main===module)console.log([...K].join('\n'));

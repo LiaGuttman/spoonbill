@@ -1,0 +1,14 @@
+# Spoonbill
+
+> Spoonbill is a free website that turns a personal eBird export into statistics: lifers by year, country and place, country endemics, bird families in percent, families with a single species, biggest and smallest birds, and a bird bingo card. Friends can challenge each other by link. It works in English, Spanish and Hebrew, needs no account, and reads the file inside the browser without uploading or saving it. It is independent and not affiliated with eBird or the Cornell Lab of Ornithology.
+
+## Tool
+- [Spoonbill](https://spoonbill.liaguttman.com/): open a MyEBirdData.csv file or the .zip eBird emails
+- [Spoonbill en español](https://spoonbill.liaguttman.com/es/)
+- [Spoonbill בעברית](https://spoonbill.liaguttman.com/he/)
+
+## Guides
+- [How to download your eBird data](https://spoonbill.liaguttman.com/how-to-download-ebird-data.html) / [Cómo descargar tus datos de eBird](https://spoonbill.liaguttman.com/es/descargar-datos-ebird.html)
+- [Endemic birds by country](https://spoonbill.liaguttman.com/endemic-birds-by-country.html) / [Aves endémicas por país](https://spoonbill.liaguttman.com/es/aves-endemicas-por-pais.html)
+- [Bird families with one species](https://spoonbill.liaguttman.com/bird-families-with-one-species.html) / [Familias de aves con una sola especie](https://spoonbill.liaguttman.com/es/familias-de-aves-una-especie.html)
+- [eBird stats tools compared](https://spoonbill.liaguttman.com/ebird-stats-tools.html) / [Comparación de herramientas para eBird](https://spoonbill.liaguttman.com/es/herramientas-estadisticas-ebird.html)
