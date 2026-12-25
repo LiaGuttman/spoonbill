@@ -28,6 +28,8 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 5. Check changes at phone width and in Hebrew.
 6. Don't reorder species in `data/ref.json`. Challenge links number species by their position. If the list changes, raise `TAXA` in `app.js`.
 7. Don't use eBird or Cornell logos or imply they endorse the site.
+8. Hebrew wording, from Lia: always "ציפורים", never "עופות" or "עוף" (and mind the feminine agreement). The plural of lifer is "לייפרז", never "לייפרים".
+9. eBird's download page: the menu item is "Download My Data", "Descargar mis datos" or "הורדת הנתונים שלי". The button is "Request My Observations" in English and Hebrew, and "Solicitar mis observaciones" in Spanish.
 
 ## First launch
 
@@ -39,7 +41,7 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 
 ## Waiting on Lia
 
-- **Hebrew corrections:** coming in `Spoonbill Hebrew strings.xlsx`. In each tab, "Your correction" replaces the Hebrew for that English text. Rows starting T are in `he.js` `ui`, F in `he.js` `fam`, G, H, C and R in `build.py`, M in `MONTHS` in `app.js`.
+- **Hebrew corrections:** the first round (landing page and part of the dashboard, up to T090) is in. The rest may come in `Spoonbill Hebrew strings.xlsx`. In each tab, "Your correction" replaces the Hebrew for that English text. Rows starting T are in `he.js` `ui`, F in `he.js` `fam`, G, H, C and R in `build.py`, M in `MONTHS` in `app.js`.
 - **Buy Me a Coffee:** on hold until BirdLife answers about its range data. `COFFEE_URL` in `app.js` stays empty, which hides the buttons.
 - **Phase two:** `SPECIES_LINKS = true` in `app.js` links species to eBird.
 

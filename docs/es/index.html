@@ -99,22 +99,22 @@ button,.btn{font:600 16px/1.2 Figtree,Heebo,system-ui,sans-serif;min-height:44px
 <style>
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:32px 0}
 .steps>div{background:var(--bg);border-radius:20px;padding:22px;display:grid;gap:12px;align-content:start;justify-items:start}
-.steps svg{width:100%;height:auto;border-radius:12px;background:var(--blush)}.steps text{font:600 13px Figtree,Heebo,sans-serif;fill:var(--ink)}
+.steps svg{width:100%;height:auto;border-radius:12px;background:var(--blush)}.steps text{font:600 13px Figtree,Heebo,sans-serif;fill:var(--ink);direction:ltr}
 details{border-top:1px solid var(--mid);padding:4px 0}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:24px;font-size:20px}details[open] summary::before{content:"–"}details p{padding-block:0 14px;padding-inline:24px 0}
 @media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band pink" id="get"><div class="in"><h2>Conseguir tu archivo: dos clics y un correo</h2>
 <p style="margin-top:12px;font-size:18px">Lo difícil ya lo hiciste, lista por lista. eBird guarda una copia de todo lo que has reportado y te la manda cuando la pides.</p>
 <div class="steps">
-<div><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="18" y="18" width="264" height="132" rx="8" fill="var(--bg)"/><path d="M36 42h70M36 62h110M36 82h90" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><rect x="140" y="98" width="124" height="34" rx="17" fill="var(--red)"/><text x="202" y="120" text-anchor="middle" style="fill:var(--on)">Enviar</text></svg>
-<h3>Pídele tus datos a eBird</h3><p>Abre la página, inicia sesión y presiona Enviar (Submit). Eso es todo.</p><a class="btn main" href="https://ebird.org/downloadMyData" target="_blank" rel="noopener">Abrir la página de descarga de eBird</a></div>
+<div><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="18" y="18" width="264" height="132" rx="8" fill="var(--bg)"/><path d="M36 42h70M36 62h110M36 82h90" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><rect x="54" y="98" width="210" height="34" rx="6" fill="var(--red)"/><text x="159" y="120" text-anchor="middle" style="fill:var(--on)">Solicitar mis observaciones</text></svg>
+<h3>Pídele tus datos a eBird</h3><p>Abre la página, inicia sesión y presiona “Solicitar mis observaciones”. Eso es todo.</p><a class="btn main" href="https://ebird.org/downloadMyData" target="_blank" rel="noopener">Abrir la página de descarga de eBird</a></div>
 <div><svg viewBox="0 0 300 150" aria-hidden="true"><path d="M60 34h180a10 10 0 0 1 10 10v84a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10Z" fill="var(--bg)"/><path d="M52 40l98 60 98-60" fill="none" stroke="var(--red)" stroke-width="6" stroke-linejoin="round"/></svg>
 <h3>Espera el correo</h3><p>Busca el correo de eBird que avisa que tus datos están listos para descargar. El asunto puede venir en inglés: “Your eBird data are now available for download”. El enlace guarda un archivo .zip.</p><p class="note">No llega al instante, así que guarda esta página en favoritos. Mientras tanto, <button class="link" id="demo2" style="min-height:0;font-size:14px">explora la lista de ejemplo</button>.</p></div>
 <div><svg viewBox="0 0 300 150" aria-hidden="true"><rect x="60" y="22" width="180" height="112" rx="16" fill="none" stroke="var(--red)" stroke-width="4" stroke-dasharray="10 8"/><path d="M120 42h44l20 20v52h-64Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="152" y="96" text-anchor="middle">.zip</text></svg>
 <h3>Tráelo aquí</h3><p>No lo descomprimas ni lo abras antes. Tu panel aparece en unos segundos.</p><button class="main" id="pick2">Elegir mi archivo de eBird</button></div>
 </div>
 <p style="margin-bottom:18px"><a href="descargar-datos-ebird.html">Lee la guía completa para descargar tus datos de eBird</a></p>
-<details><summary>Estoy en el celular</summary><p>Los pasos son los mismos. Si prefieres ir por el menú, abre Mi eBird y toca Administrar para encontrar la opción de descargar tus datos. Guarda el .zip en Archivos o Descargas y luego elígelo aquí.</p></details>
+<details><summary>Estoy en el celular</summary><p>Los pasos son los mismos. Si prefieres ir por el menú, abre Mi eBird y busca “Descargar mis datos”. Guarda el .zip en Archivos o Descargas y luego elígelo aquí.</p></details>
 <details><summary>No me ha llegado el correo</summary><p>Revisa el spam y también qué correo tienes en tu cuenta de eBird: ahí llega, y puede ser uno viejo. Si sigue sin aparecer, vuelve a pedirlo.</p></details>
 <details><summary>Abrí el archivo en Excel primero</summary><p>Excel puede cambiar las fechas al guardar. Usa mejor el .zip original del correo.</p></details>
 </div></section>
