@@ -33,7 +33,7 @@ def head(k,l,title,desc,ld,base=''):
 <link rel="icon" href="{base}icon.svg" type="image/svg+xml">
 <script type="application/ld+json">{json.dumps(ld,ensure_ascii=False).replace('</','<\\/')}</script>'''
 CSP='''<meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://cloudflareinsights.com; form-action 'none'">\n'''
-CF='<!-- Visitor counts: paste the Cloudflare Web Analytics snippet here -->\n'
+CF='''<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "517f1d285f134a63af4e2aeac07513ea"}'></script><!-- End Cloudflare Web Analytics -->\n'''
 # ---- home pages
 src=open('src/index.html',encoding='utf-8').read()
 def to_l(s,UI):

@@ -39,11 +39,14 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 
 ## Waiting on Lia
 
-- **Contact email:** lia@hummingbirds.world is shown on the site but doesn't exist yet. Set it up before launch.
 - **Hebrew corrections:** coming in `Spoonbill Hebrew strings.xlsx`. In each tab, "Your correction" replaces the Hebrew for that English text. Rows starting T are in `he.js` `ui`, F in `he.js` `fam`, G, H, C and R in `build.py`, M in `MONTHS` in `app.js`.
-- **Visitor counts:** Cloudflare Web Analytics token. It goes in the `CF` line of `build.py`.
 - **Buy Me a Coffee:** on hold until BirdLife answers about its range data. `COFFEE_URL` in `app.js` stays empty, which hides the buttons.
 - **Phase two:** `SPECIES_LINKS = true` in `app.js` links species to eBird.
+
+## Done
+
+- Contact email lia@hummingbirds.world works.
+- Visitor counts: the Cloudflare Web Analytics snippet is the `CF` line of `build.py`. It only counts visits. `app.js` removes a challenge link's `#vs=` from the address before the beacon runs, so keep it that way.
 
 ## Credits
 

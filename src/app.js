@@ -73,12 +73,12 @@ async function readFile(file) {
   return h[0] === 80 && h[1] === 75 ? unzip(buf) : new TextDecoder().decode(buf);
 }
 
-/* A reported bird to a full species. Slashes, spuhs and hybrids don't count, as on eBird. */
+/* A reported bird to a full species. Slashes, spuhs and hybrids don't count, as on eBird. Domestic types do. */
 const cache = new Map();
 function match(name, sci) {
   const key = name + '|' + sci; if (cache.has(key)) return cache.get(key);
   const nm = name.toLowerCase(), sc = sci.toLowerCase(), w = sc.split(' '); let r = null;
-  if (!/\(hybrid\)|\(domestic type\)/.test(nm)) {
+  if (!/\(hybrid\)/.test(nm)) {
     r = R.bySci.get(sc) || R.byName.get(nm) || R.byName.get(nm.replace(/\s*\(.*$/, ''));
     if (!r && w.length > 1 && !/\/|\.$/.test(w[1]) && w[1] !== 'x' && w[2] !== 'x') r = R.bySci.get(w[0] + ' ' + w[1]) || null;
   }
@@ -95,15 +95,17 @@ function analyse(text) {
   const slash = rows.map(r => /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(r[c.d] || '')).filter(Boolean), dayFirst = slash.some(m => +m[1] > 12);
   const fix = s => { if (/^\d{4}-\d\d-\d\d$/.test(s)) return s; const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s || ''); if (!m) return ''; const [a, b] = dayFirst ? [m[2], m[1]] : [m[1], m[2]]; return +a < 13 ? `${m[3]}-${a.padStart(2, '0')}-${b.padStart(2, '0')}` : ''; };
   const clock = s => { const m = /(\d+):(\d+)\s*(AM|PM)?/i.exec(s || ''); return m ? (m[3] ? +m[1] % 12 + (/p/i.test(m[3]) ? 12 : 0) : +m[1]) * 60 + +m[2] : 1440; };
-  const obs = [], skipped = new Set(), lists = new Map(); let bad = 0;
+  const obs = [], tame = [], skipped = new Set(), lists = new Map(); let bad = 0;
   for (const r of rows) {
     if (r.length < 5) continue;
     const date = fix(r[c.d]); if (!date) { bad++; continue; }
     const co = (r[c.st] || '').split('-')[0] || 'XX', id = r[c.id];
     if (!lists.has(id)) lists.set(id, { date, min: +r[c.m] || 0, co });
     const s = match(r[c.nm] || '', r[c.sc] || ''); if (!s) { skipped.add(r[c.nm]); continue; }
-    obs.push({ s, date, t: clock(r[c.t]), co, id, loc: r[c.li] || r[c.lo], place: r[c.lo] || tr('Unnamed place'), la: +r[c.la], ln: +r[c.ln] });
+    (/\(domestic type\)/i.test(r[c.nm] + r[c.sc]) ? tame : obs).push({ s, date, t: clock(r[c.t]), co, id, loc: r[c.li] || r[c.lo], place: r[c.lo] || tr('Unnamed place'), la: +r[c.la], ln: +r[c.ln] });
   }
+  // Escaped and domestic birds count everywhere, but a domestic one never becomes the lifer when the file has a wild record of that species.
+  const wild = new Set(obs.map(o => o.s.i)); for (const o of tame) { o.notLifer = wild.has(o.s.i); obs.push(o); }
   if (!obs.length) throw Error(tr('We couldn’t find any species in this file. Try the original .zip from eBird’s email.'));
   obs.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.t - b.t);
   const life = new Map(), C = new Map(), P = new Map(), Y = new Map(), days = new Map(), get = (m, k, f) => { let v = m.get(k); if (!v) m.set(k, v = f()); return v; };
@@ -112,8 +114,8 @@ function analyse(text) {
     const p = get(P, o.loc, () => ({ name: o.place, co: o.co, la: o.la, ln: o.ln, life: [], seen: new Set(), ids: new Set() }));
     const y = get(Y, +o.date.slice(0, 4), () => ({ life: [], seen: new Set() })), d = get(days, o.date, () => ({ seen: new Set(), life: 0, o }));
     let L = life.get(o.s.i);
-    if (!L) { life.set(o.s.i, L = { s: o.s, first: o, last: o, ids: new Set() }); co.life.push(L); p.life.push(L); y.life.push(L); d.life++; }
-    L.last = o; L.ids.add(o.id);
+    if (!L && !o.notLifer) { life.set(o.s.i, L = { s: o.s, first: o, last: o, ids: new Set() }); co.life.push(L); p.life.push(L); y.life.push(L); d.life++; }
+    if (L) { L.last = o; L.ids.add(o.id); }
     if (!co.seen.has(o.s.i)) co.seen.set(o.s.i, o);
     p.seen.add(o.s.i); p.ids.add(o.id); y.seen.add(o.s.i); d.seen.add(o.s.i);
   }
@@ -363,7 +365,7 @@ function draw() {
   $('fc').innerHTML = `<option value="">${tr('All countries')}</option>` + [...D.C].sort((a, b) => a.name.localeCompare(b.name)).map(c => `<option value="${esc(c.code)}">${esc(c.name)}</option>`).join('');
   $('fy').innerHTML = `<option value="">${tr('Any lifer year')}</option>` + [...D.Y.keys()].sort((a, b) => b - a).map(y => `<option>${y}</option>`).join('');
   table();
-  $('how').textContent = TR`A lifer is the first time a species appears in your file, by date and time. Subspecies count toward their species. Hybrids, domestic types and entries such as “gull sp.” are left out${D.skipped.size ? TR` (${pl(D.skipped.size, 'entry', 'entries')} here)` : ''}. The export doesn’t mark escaped birds, so your total can be slightly higher than eBird’s. Endemics are worked out from range maps and can differ from local lists, especially for recently split species.${D.bad ? TR` We skipped ${pl(D.bad, 'row')} with no readable date.` : ''}${D.slash ? TR` The dates in this file look edited by a spreadsheet app, and we read them as ${D.dayFirst ? tr('day/month/year') : tr('month/day/year')}. The original .zip is safer.` : ''}`;
+  $('how').textContent = TR`A lifer is the first time a species appears in your file, by date and time. Subspecies count toward their species. Escaped and domestic birds count too, so your total can be higher than eBird’s. Hybrids and entries such as “gull sp.” are left out${D.skipped.size ? TR` (${pl(D.skipped.size, 'entry', 'entries')} here)` : ''}. Endemics are worked out from range maps and can differ from local lists, especially for recently split species.${D.bad ? TR` We skipped ${pl(D.bad, 'row')} with no readable date.` : ''}${D.slash ? TR` The dates in this file look edited by a spreadsheet app, and we read them as ${D.dayFirst ? tr('day/month/year') : tr('month/day/year')}. The original .zip is safer.` : ''}`;
   charts();
 }
 
