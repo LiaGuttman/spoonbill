@@ -17,7 +17,7 @@
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans Hebrew",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gloock,Rubik,Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
+h1,.h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px;line-height:1.2}
 p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
 .pink{background:var(--pink)}.blush{background:var(--blush)}
@@ -145,7 +145,7 @@ details{border-top:1px solid var(--mid);padding:4px 0}summary{cursor:pointer;fon
 .bar #home{background:none;border:0;padding:0 6px 0 0;font:400 22px Gloock,Rubik,Georgia,serif}
 .card{background:var(--card);border:1px solid var(--rim);border-radius:22px;padding:20px;box-shadow:0 10px 34px light-dark(#7a2a4a1c,#0005);scroll-margin-top:78px}
 .card h2{font:600 20px/1.25 Figtree,"Noto Sans Hebrew",system-ui,sans-serif}.card h2+p,.lead{font-size:15px;color:var(--soft);margin-top:4px}
-.stage{position:relative;padding-top:16px}.stage h1{font-size:clamp(32px,4.4vw,54px)}
+.stage{position:relative;padding-top:16px}.stage .h1{font-size:clamp(32px,4.4vw,54px)}
 .world{overflow-x:auto;margin:10px 0 14px}.world svg{display:block;width:100%;height:auto}.world text{font:600 14px Figtree,"Noto Sans Hebrew",sans-serif;fill:var(--ink)}
 .kp{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:18px}
 .kp button{display:flex;flex-direction:column-reverse;justify-content:flex-end;align-items:start;background:var(--card);border:1px solid var(--rim);border-radius:16px;padding:12px 16px;font-weight:500;font-size:15px;line-height:1.3;text-align:start;box-shadow:0 6px 20px light-dark(#7a2a4a14,#0004)}.kp b{font-size:28px;line-height:1.15}
@@ -168,7 +168,7 @@ svg.ch{display:block;width:100%;overflow:visible;margin-top:14px}svg.ch text{fon
 
 <section class="wrap stage" id="overview">
 <div class="row" id="sampleNote" style="margin-bottom:16px"><span>You’re looking at an invented sample birder.</span><button class="main" id="pick3">Use my own file</button><a href="#get" id="toGet">How do I get it?</a></div>
-<h1 id="title"></h1><p class="lead" id="sub"></p>
+<h2 class="h1" id="title"></h2><p class="lead" id="sub"></p>
 <button class="main" id="shY" style="margin-top:14px">Share my year in birds</button>
 <div class="kp" id="kp"></div>
 <div class="world" id="world" tabindex="0" aria-label="World map, scrolls sideways on small screens"><svg id="map" viewBox="70 -40 1335 470" role="group" aria-label="Towers show how many lifers each area gave you"></svg></div>
@@ -228,7 +228,7 @@ svg.ch{display:block;width:100%;overflow:visible;margin-top:14px}svg.ch text{fon
 </style>
 <div class="wrap">
 <div class="bt"><button class="link logo" id="bHome" style="border:0;text-decoration:none">Spoonbill</button><span class="row" style="flex-wrap:nowrap"><a class="btn" id="bBack" href="#overview">Back to my dashboard</a></span></div>
-<h1>Bird bingo</h1><p class="lead" style="font-size:18px;margin-top:10px">Pick where you want to play. Squares fill themselves from birds you’ve already seen there.</p>
+<h2 class="h1">Bird bingo</h2><p class="lead" style="font-size:18px;margin-top:10px">Pick where you want to play. Squares fill themselves from birds you’ve already seen there.</p>
 <h2 style="font:600 18px/1.3 Figtree,'Noto Sans Hebrew',sans-serif;margin-top:26px">Choose your territory</h2>
 <div class="terr" id="bR"></div>
 <div class="row" id="bAsk" style="margin-bottom:24px"><span id="bAskT">This card is empty because no list is open yet.</span><button class="main" id="pick4">Choose my eBird file</button><button id="demo3">Use the sample list</button><a href="#get">How do I get my file?</a></div>
@@ -252,7 +252,7 @@ svg.ch{display:block;width:100%;overflow:visible;margin-top:14px}svg.ch text{fon
 @media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="wrap"><div class="bt"><button class="link logo" id="xHome" style="border:0;text-decoration:none">Spoonbill</button><a class="btn" id="xBack" href="#overview">Back to my dashboard</a></div>
-<h1 id="xT">Challenge a friend</h1><p id="xS" style="font-size:18px;margin-top:10px"></p>
+<h2 class="h1" id="xT">Challenge a friend</h2><p id="xS" style="font-size:18px;margin-top:10px"></p>
 <div class="row" id="xAsk" style="margin-top:20px"><button class="main" id="pick5">Choose my eBird file</button><button id="demo4">Use the sample list</button><a href="#get">How do I get my file?</a></div>
 <div class="duel" id="xD" hidden></div>
 <div class="pair"><section class="box" id="xMake"><h2 style="font-size:26px">Send yours</h2><label for="xN">Your name, as your friend will see it</label><input id="xN" type="text" maxlength="20" autocomplete="nickname"><div class="row"><button class="main" id="xCopy">Copy my challenge link</button></div><p class="msg" id="xM" role="status" hidden></p><p class="note">The link holds your species list, your totals and this name. It never includes places or dates, and it doesn’t pass through us. Anyone who has the link can read that list.</p></section>

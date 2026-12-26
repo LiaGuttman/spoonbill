@@ -11,6 +11,8 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 - `src/es.js`, `src/he.js`: translations, keyed by the exact English text.
 - `data/ref.json`: species, families, weights, endemics, territories, map tiles. `data/sample.csv`: an invented birder.
 - `build.py`: makes everything in `docs/`, and holds the text of the guide pages in all three languages.
+- `SAMPLE` in `build.py`: the six numbers in the home page's examples, so visitors don't download `sample.csv` to see them. If the sample, `ref.json` or the counting changes, the build or the preview's console says so and gives the new numbers.
+- `tools/indexnow.py`: tells search engines which pages changed. It sends nothing without `--send`; ask Lia before running it with `--send`.
 - `docs/`: the finished site. **Never edit it by hand; the build replaces it.**
 
 ## Commands

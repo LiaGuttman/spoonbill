@@ -8,7 +8,11 @@
 - [Spoonbill בעברית](https://spoonbill.liaguttman.com/he/)
 
 ## Guides
-- [How to download your eBird data](https://spoonbill.liaguttman.com/how-to-download-ebird-data.html) / [Cómo descargar tus datos de eBird](https://spoonbill.liaguttman.com/es/descargar-datos-ebird.html)
-- [Endemic birds by country](https://spoonbill.liaguttman.com/endemic-birds-by-country.html) / [Aves endémicas por país](https://spoonbill.liaguttman.com/es/aves-endemicas-por-pais.html)
-- [Bird families with one species](https://spoonbill.liaguttman.com/bird-families-with-one-species.html) / [Familias de aves con una sola especie](https://spoonbill.liaguttman.com/es/familias-de-aves-una-especie.html)
-- [eBird stats tools compared](https://spoonbill.liaguttman.com/ebird-stats-tools.html) / [Comparación de herramientas para eBird](https://spoonbill.liaguttman.com/es/herramientas-estadisticas-ebird.html)
+- [How to download your eBird data](https://spoonbill.liaguttman.com/how-to-download-ebird-data.html) / [Cómo descargar tus datos de eBird](https://spoonbill.liaguttman.com/es/descargar-datos-ebird.html) / [איך מורידים את הנתונים מ-eBird](https://spoonbill.liaguttman.com/he/download-ebird-data.html)
+- [Endemic birds by country](https://spoonbill.liaguttman.com/endemic-birds-by-country.html) / [Aves endémicas por país](https://spoonbill.liaguttman.com/es/aves-endemicas-por-pais.html) / [ציפורים אנדמיות לפי מדינה](https://spoonbill.liaguttman.com/he/endemic-birds.html)
+- [Bird families with only one species](https://spoonbill.liaguttman.com/bird-families-with-one-species.html) / [Familias de aves con una sola especie](https://spoonbill.liaguttman.com/es/familias-de-aves-una-especie.html) / [משפחות ציפורים עם מין אחד בלבד](https://spoonbill.liaguttman.com/he/one-species-families.html)
+- [eBird stats tools compared](https://spoonbill.liaguttman.com/ebird-stats-tools.html) / [Herramientas de estadísticas para eBird](https://spoonbill.liaguttman.com/es/herramientas-estadisticas-ebird.html) / [השוואת כלי סטטיסטיקה ל-eBird](https://spoonbill.liaguttman.com/he/ebird-stats-tools.html)
+- [Endemic birds of Mexico](https://spoonbill.liaguttman.com/endemic-birds-of-mexico.html) / [Aves endémicas de México](https://spoonbill.liaguttman.com/es/aves-endemicas-de-mexico.html)
+- [Endemic birds of Peru](https://spoonbill.liaguttman.com/endemic-birds-of-peru.html) / [Aves endémicas de Perú](https://spoonbill.liaguttman.com/es/aves-endemicas-de-peru.html)
+- [Endemic birds of Colombia](https://spoonbill.liaguttman.com/endemic-birds-of-colombia.html) / [Aves endémicas de Colombia](https://spoonbill.liaguttman.com/es/aves-endemicas-de-colombia.html)
+- [Endemic birds of Ecuador](https://spoonbill.liaguttman.com/endemic-birds-of-ecuador.html) / [Aves endémicas de Ecuador](https://spoonbill.liaguttman.com/es/aves-endemicas-de-ecuador.html)

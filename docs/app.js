@@ -582,7 +582,9 @@ async function open(getText, sample) {
     say(''); if (view() !== 'bingo') bReg = ''; if (view()) route(); else goto('overview');
   } catch (e) { say(e?.message || tr('We couldn’t read that file. Try the original .zip from eBird’s email.'), true); }
 }
-const sampleText = () => fetch(BASE + 'sample.csv').then(r => { if (!r.ok) throw Error(tr('The sample list didn’t load. Reload the page to try again.')); return r.text(); });
+const sampleText = () => fetch(BASE + 'sample.csv').then(r => { if (!r.ok) throw Error(tr('The sample list didn’t load. Reload the page to try again.')); return r.text(); }).then(t => { checkSample(t); return t; });
+// In the local preview only: if the sample list or the counting changed, say so, with the numbers build.py's SAMPLE needs.
+const checkSample = t => { if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return; ref.then(() => setTimeout(() => { const x = JSON.stringify(sampleNums(analyse(t))); if (x !== JSON.stringify(SAMPLE)) console.warn('Spoonbill: the home page examples are out of date. Put this in SAMPLE in build.py:', x); else console.info('Spoonbill: the home page examples match the sample list.'); }, 1500)); };
 ['pick', 'pick2', 'pick3', 'pick4', 'pick5'].forEach(i => $(i).onclick = () => $('file').click());
 $('file').onchange = e => { const f = e.target.files[0]; if (f) open(() => readFile(f), false); };
 ['demo', 'demo2', 'demo3', 'demo4'].forEach(i => $(i).onclick = () => open(sampleText, true));
@@ -601,8 +603,10 @@ $('bN').onchange = () => { bNo = Math.min(9999, Math.max(1, Math.round(+$('bN').
 let lw = innerWidth; addEventListener('resize', () => { if (D && !$('dash').hidden && innerWidth !== lw) { lw = innerWidth; charts(); } });
 
 // The landing page's example numbers come from the sample list.
-let demo = null;
-function landing() { if (!demo) return; const { d, f } = demo; $('q1').textContent = n(f.P[0].life.length); $('q2').textContent = n(f.end); $('q3').textContent = pct(d.famSeen.size, R.fam.filter(f => f.all.length).length); $('q4').textContent = grams(f.w.at(-1).s.g); $('q5').textContent = n(f.mono.length); $('q6').textContent = TR`${score(d, 1, '', '').k} of ${25}`; }
-ref.then(sampleText).then(x => { const d = analyse(x); demo = { d, f: facts(d) }; landing(); }).catch(() => {});
+// The numbers in the home page's examples. build.py fills SAMPLE in, so the page doesn't download the sample list to show them.
+const SAMPLE = {"top": 62, "end": 73, "fam": 129, "fams": 249, "g": 2.2, "mono": 4, "bingo": 21};
+const sampleNums = d => { const f = facts(d); return { top: f.P[0].life.length, end: f.end, fam: d.famSeen.size, fams: R.fam.filter(x => x.all.length).length, g: f.w.at(-1).s.g, mono: f.mono.length, bingo: score(d, 1, '', '').k }; };
+function landing() { const s = SAMPLE; if (!s) return; $('q1').textContent = n(s.top); $('q2').textContent = n(s.end); $('q3').textContent = pct(s.fam, s.fams); $('q4').textContent = grams(s.g); $('q5').textContent = n(s.mono); $('q6').textContent = TR`${s.bingo} of ${25}`; }
+landing();
 if (view() || location.hash.startsWith('#vs=')) route();
 }
