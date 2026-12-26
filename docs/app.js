@@ -26,9 +26,12 @@ const grams = g => g >= 1000 ? `${+(g / 1000).toFixed(g < 10000 ? 1 : 0)} ${tr('
 
 /* Reference data */
 let R, D, isSample = true;
-const ref = fetch(BASE + 'ref.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => {
+// Hebrew species names from eBird, for the Hebrew page only. Without them the page shows English names.
+const names = {};
+const loadNames = async l => { if (l !== 'he' || names.he) return; try { const r = await fetch(BASE + 'names-he.json'); if (r.ok) names.he = await r.json(); } catch { /* English names stay */ } };
+const ref = Promise.all([fetch(BASE + 'ref.json').then(r => { if (!r.ok) throw 0; return r.json(); }), loadNames(lang)]).then(([j]) => {
   const sp = j.species.map((a, i) => ({ i, sci: a[0], name: a[1], code: a[2], fam: a[3], g: a[4], end: a[5], iucn: a[6], gone: a[7], reg: a[8] }));
-  const fam = j.families.map((a, i) => ({ i, sci: a[0], en: a[1], get name() { return lang === 'en' ? this.en : PACK[lang].fam[this.sci] || this.sci; }, order: a[2], all: [] }));
+  const fam = j.families.map((a, i) => ({ i, sci: a[0], en: a[1], get name() { return lang === 'en' ? this.en : PACK[lang].fam[this.sci] || (lang === 'he' ? this.en : this.sci); }, order: a[2], all: [] }));
   sp.forEach(s => { if (!s.gone) fam[s.fam].all.push(s); });
   const endem = {};
   sp.forEach(s => { if (s.end && !s.gone) (endem[s.end] ||= []).push(s); });
@@ -125,7 +128,7 @@ function analyse(text) {
   return { obs, L, life, C: [...C.values()], P: [...P.values()], Y, days, famSeen, endem, lists, skipped, bad, slash: slash.length, dayFirst };
 }
 
-const nameOf = s => s.own || s.name;
+const nameOf = s => names[lang]?.[s.code] || s.own || s.name;
 
 /* List dialog */
 const birdName = s => SPECIES_LINKS ? `<a href="https://ebird.org/species/${encodeURIComponent(s.code)}" target="_blank" rel="noopener">${esc(nameOf(s))}</a>` : esc(nameOf(s));
@@ -243,7 +246,7 @@ function table() {
   const f = { az: (a, b) => nameOf(a.s).localeCompare(nameOf(b.s)), tax: (a, b) => a.s.i - b.s.i, often: (a, b) => b.ids.size - a.ids.size, heavy: (a, b) => b.s.g - a.s.g }[so]; if (f) S.sort(f); else if (so === 'new') S.reverse();
   $('tN').textContent = S.length ? pl(S.length, 'species', 'species') : tr('No birds match. Try clearing a filter.');
   let k = 0; $('tB').replaceChildren();
-  const go = () => { $('tB').insertAdjacentHTML('beforeend', S.slice(k, k += 40).map(l => `<tr><td>${birdName(l.s)}<small>${esc(R.fam[l.s.fam].name)}${l.s.g ? ', ' + grams(l.s.g) : ''}</small></td><td>${day(l.first.date)}</td><td class="wide">${esc(l.first.place)}<small>${esc(land(l.first.co))}</small></td><td>${n(l.ids.size)}</td></tr>`).join('')); $('tM').replaceChildren(); if (k < S.length) { const b = document.createElement('button'); b.textContent = TR`Show 40 more of ${n(S.length - k)}`; b.onclick = go; $('tM').append(b); } };
+  const go = () => { $('tB').insertAdjacentHTML('beforeend', S.slice(k, k += 40).map(l => `<tr><td>${birdName(l.s)}<small><bdi>${esc(R.fam[l.s.fam].name)}</bdi>${l.s.g ? ', ' + grams(l.s.g) : ''}</small></td><td>${day(l.first.date)}</td><td class="wide">${esc(l.first.place)}<small>${esc(land(l.first.co))}</small></td><td>${n(l.ids.size)}</td></tr>`).join('')); $('tM').replaceChildren(); if (k < S.length) { const b = document.createElement('button'); b.textContent = TR`Show 40 more of ${n(S.length - k)}`; b.onclick = go; $('tM').append(b); } };
   go();
 }
 const years = () => { const ks = [...D.Y.keys()], out = []; for (let y = Math.min(...ks); y <= Math.max(...ks); y++) { const v = D.Y.get(y) || { life: [], seen: new Set() }; out.push({ k: y, a: v.life.length, b: v.seen.size, on: () => show(TR`Lifers in ${y}`, [[TR`${pl(v.seen.size, 'species', 'species')} seen, ${v.life.length} new`, v.life.map(liFirst)]]) }); } return out; };
@@ -523,7 +526,8 @@ $('shY').onclick = () => share('year', lastYear(D)); $('shB').onclick = () => sh
 const REV = Object.fromEntries(Object.values(PACK).flatMap(p => Object.entries(p.ui).reverse().map(([k, v]) => [v, k])));
 const flat = s => s.replace(/\s+/g, ' ').trim();
 function swap(x, get, set) { const now = get(); if (!now?.trim()) return; const key = x._k?.[0] === now ? x._k[1] : REV[flat(now)] || flat(now), to = lang === 'en' ? key : PACK[lang].ui[key]; if (!to || !(key in PACK.es.ui)) return; const v = now.match(/^\s*/)[0] + to + now.match(/\s*$/)[0]; set(v); x._k = [v, key]; }
-function setLang(l) {
+async function setLang(l) {
+  await loadNames(l);
   lang = l; document.documentElement.lang = l; document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), xs = []; while (w.nextNode()) if (!/^(STYLE|SCRIPT)$/.test(w.currentNode.parentNode.nodeName)) xs.push(w.currentNode);
   xs.forEach(x => swap(x, () => x.nodeValue, v => x.nodeValue = v));
