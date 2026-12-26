@@ -13,7 +13,7 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 - `build.py`: makes everything in `docs/`, and holds the text of the guide pages in all three languages.
 - `SAMPLE` in `build.py`: the six numbers in the home page's examples, so visitors don't download `sample.csv` to see them. If the sample, `ref.json` or the counting changes, the build or the preview's console says so and gives the new numbers.
 - `tools/screenshots.mjs`: retakes the guide pages' screenshots of the sample dashboard (`assets/shots/`) and the printable bingo card (`data/bingo-card.json`). Run it with the preview open, then build, whenever the dashboard or the bingo squares change.
-- The About page has a dashed box per language for Lia's own story. Never fill it in for her; the build reminds you while it's empty.
+- The About page opens with Lia's own story in each language, in her words. Don't rewrite or add to it without her.
 - `tools/indexnow.py`: tells search engines which pages changed. It sends nothing without `--send`; ask Lia before running it with `--send`.
 - `docs/`: the finished site. **Never edit it by hand; the build replaces it.**
 

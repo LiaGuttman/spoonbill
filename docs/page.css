@@ -11,6 +11,5 @@ ul.b{columns:3 230px;column-gap:32px;padding:0;list-style:none}ul.b li{break-ins
 footer{background:#3b0a22;color:#ffe6ec;font-size:15px}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px;margin:12px 0}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .shot{margin:24px 0}.shot img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}button.btn{border:0;font:inherit;font-weight:700;cursor:pointer}
-.gap{border:2px dashed var(--red);border-radius:14px;padding:14px 18px;margin:16px 0;color:var(--red);max-width:68ch}
 .bcard{margin-top:44px}.bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:640px}.bgrid div{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:5px;border:2px solid var(--ink);border-radius:10px;font-size:clamp(11px,2.7vw,16px);line-height:1.2;font-weight:600;overflow-wrap:anywhere}.bgrid .free{background:var(--pink)}.bmeta{font-size:14px;color:var(--soft)}
 @media print{body:has(.bcard) :is(header,footer,.cta,.noprint){display:none!important}body:has(.bcard) main .in>:not(.bcard){display:none}body:has(.bcard) main{padding:0}.bcard{margin:0}.bgrid{max-width:none;gap:3mm}.bgrid div{font-size:13pt;border-color:#000;color:#000}.bgrid .free{background:#eee}body{background:#fff;color:#000}@page{margin:14mm}}
