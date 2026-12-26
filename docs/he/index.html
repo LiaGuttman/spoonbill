@@ -34,8 +34,8 @@ button,.btn{font:600 16px/1.2 Figtree,"Noto Sans Hebrew",system-ui,sans-serif;mi
 
 <div id="landing">
 <style>
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:clamp(20px,3vw,40px)}
-.logo{font:400 24px Gloock,Rubik,Georgia,serif;text-decoration:none}.logo,#home{display:inline-flex;align-items:center;gap:.35em}.mark{width:1.2em;height:1.2em;flex:none}.iucn{display:inline-grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;font:700 13px/1 Figtree,sans-serif;margin-inline-end:8px;vertical-align:middle}.iucn.CR{background:#d81e05;color:#fff}.iucn.EN{background:#fc7f3f;color:#1a0a10}.iucn.VU{background:#f9e814;color:#1a0a10}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;padding-bottom:clamp(20px,3vw,40px)}
+.logo{font:400 24px Gloock,Rubik,Georgia,serif;text-decoration:none;flex:none}.tl{gap:8px 22px;justify-content:flex-end}@media(max-width:600px){.tl{justify-content:flex-start;width:100%}}.logo,#home{display:inline-flex;align-items:center;gap:.35em}.mark{width:1.2em;height:1.2em;flex:none}.iucn{display:inline-grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;font:700 13px/1 Figtree,sans-serif;margin-inline-end:8px;vertical-align:middle}.iucn.CR{background:#d81e05;color:#fff}.iucn.EN{background:#fc7f3f;color:#1a0a10}.iucn.VU{background:#f9e814;color:#1a0a10}
 .hero{padding-top:18px;padding-bottom:0;overflow:hidden}
 .hero .g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
 .say{position:relative;z-index:1;display:grid;gap:18px;padding-bottom:clamp(32px,5vw,68px);align-self:center}.say>p{font-size:18px}
@@ -46,7 +46,7 @@ button,.btn{font:600 16px/1.2 Figtree,"Noto Sans Hebrew",system-ui,sans-serif;mi
 @media(max-width:760px){.hero .g{grid-template-columns:minmax(0,1fr)}.bird{max-height:360px}.say{padding-bottom:0}}
 </style>
 <header class="band pink hero"><div class="in">
-<div class="top"><span class="logo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f9b7c3"/><path d="M42 17C34 20 27 31 22 39C15 40 9 46 11 52C13 58 22 56 25 49C26 45 25 44 27 42C33 35 39 28 47 25Z" fill="#8d937c"/><circle cx="45" cy="20" r="10" fill="#cdd19c"/><circle cx="43" cy="18" r="3" fill="#cf1743"/></svg>Spoonbill</span><span class="row" style="gap:8px 22px;justify-content:flex-end"><a class="lang" data-l="en" href="../" hreflang="en" lang="en">English</a><a class="lang" data-l="es" href="../es/" hreflang="es" lang="es">Español</a><a class="lang" data-l="he" href="../he/" hreflang="he" lang="he">עברית</a><a href="#bingo">בינגו ציפורים</a><a href="#get">לקבל את הקובץ מ-eBird</a></span></div>
+<div class="top"><span class="logo"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#f9b7c3"/><path d="M42 17C34 20 27 31 22 39C15 40 9 46 11 52C13 58 22 56 25 49C26 45 25 44 27 42C33 35 39 28 47 25Z" fill="#8d937c"/><circle cx="45" cy="20" r="10" fill="#cdd19c"/><circle cx="43" cy="18" r="3" fill="#cf1743"/></svg>Spoonbill</span><span class="row tl"><a class="lang" data-l="en" href="../" hreflang="en" lang="en">English</a><a class="lang" data-l="es" href="../es/" hreflang="es" lang="es">Español</a><a class="lang" data-l="he" href="../he/" hreflang="he" lang="he">עברית</a><a href="#bingo">בינגו ציפורים</a><a href="#get">לקבל את הקובץ מ-eBird</a></span></div>
 <div class="g"><div class="say">
 <h1>הציפורים שראיתם יכולות לספר סיפור</h1>
 <p>העלו את הנתונים שלכם וצפו בתובנות וסטטיסטיקות שלא מופיעות ב-⁠eBird, אילו מינים אנדמיים מצאתם ואילו משפחות עוד חסרות לכם.</p>
