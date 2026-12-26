@@ -193,8 +193,10 @@ function curve() {
   el.innerHTML = `<path d="${p}L${w} ${h - b}L0 ${h - b}Z" fill="var(--red)" opacity=".16"/><path d="${p}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/><path d="M0 ${h - b}H${w}" stroke="var(--ink)"/>${ax}<text x="${w}" y="20" text-anchor="end" style="font-weight:700">${TR`${n(N)} today`}</text>${lab}`;
 }
 function cols(el, data, h) { // data: {k, a, b, on}
-  const w = W(el), b = 26, top = Math.max(...data.map(d => d.a)), max = Math.max(...data.map(d => d.b ?? d.a), 1), s = w / data.length, bw = Math.min(s * .72, 74), y = v => (h - b - 22) * v / max, each = s < 34 ? Math.ceil(34 / s) : 1;
+  // On a phone each column stays 44px wide, so it can be tapped, and the chart scrolls sideways.
+  const box = el.parentNode, room = box.clientWidth || 600, w = room < 560 ? Math.max(room, data.length * 44) : room, b = 26, top = Math.max(...data.map(d => d.a)), max = Math.max(...data.map(d => d.b ?? d.a), 1), s = w / data.length, bw = Math.min(s * .72, 74), y = v => (h - b - 22) * v / max, each = s < 34 ? Math.ceil(34 / s) : 1;
   el.innerHTML = `<defs><pattern id="h${el.id}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="var(--tile)"/><rect width="2.5" height="7" fill="var(--mid)" opacity=".45"/></pattern></defs>` + data.map((d, i) => { const X = i * s + (s - bw) / 2, A = y(d.a), B = y(d.b ?? 0); return `<g class="hit" tabindex="0" role="button" aria-label="${d.k}: ${d.a}" ${act(d.on)}><rect x="${i * s}" y="0" width="${s}" height="${h}" fill="transparent"/>${B ? `<rect x="${X}" y="${h - b - B}" width="${bw}" height="${B}" rx="8" fill="url(#h${el.id})"/>` : ''}<rect x="${X}" y="${h - b - A}" width="${bw}" height="${A}" rx="${Math.min(8, A / 2)}" fill="${d.a === top ? 'var(--red)' : 'var(--sun)'}"/>${i % each ? '' : `<text x="${X + bw / 2}" y="${h - 6}" text-anchor="middle">${s < 46 && +d.k ? '’' + String(d.k).slice(2) : d.k}</text>`}${s > 26 || B < 1 ? `<text x="${X + bw / 2}" y="${h - b - A - 6}" text-anchor="middle" style="font-weight:700">${d.a}</text>${B - A > 20 ? `<text x="${X + bw / 2}" y="${h - b - B - 6}" text-anchor="middle">${d.b}</text>` : ''}` : ''}</g>`; }).join('');
+  el.style.width = w > room ? w + 'px' : ''; return () => { box.scrollLeft = data.findIndex(d => d.a === top) * 44 - room / 2 + 22; }; // start at the best year, which the heading names
 }
 // The world as 3-degree tiles, tilted. Towers stand where lifers happened, height in proportion.
 const TW = 10, TH = 8, SK = 5, at = (r, c, z = 0) => [c * TW - r * SK + 225, r * TH - z];
@@ -244,15 +246,15 @@ function families() {
 }
 function table() {
   const q = $('fq').value.trim().toLowerCase(), c = $('fc').value, y = $('fy').value, C = c && D.C.find(x => x.code === c), so = $('fs').value;
-  const S = D.L.filter(l => (!q || (nameOf(l.s) + ' ' + l.s.name + ' ' + l.s.sci + ' ' + R.fam[l.s.fam].name).toLowerCase().includes(q)) && (!C || C.seen.has(l.s.i)) && (!y || l.first.date.startsWith(y)));
+  const S = D.L.filter(l => (!q || (nameOf(l.s) + ' ' + l.s.name + ' ' + l.s.sci + ' ' + R.fam[l.s.fam].name + ' ' + R.fam[l.s.fam].en).toLowerCase().includes(q)) && (!C || C.seen.has(l.s.i)) && (!y || l.first.date.startsWith(y)));
   const f = { az: (a, b) => nameOf(a.s).localeCompare(nameOf(b.s)), tax: (a, b) => a.s.i - b.s.i, often: (a, b) => b.ids.size - a.ids.size, heavy: (a, b) => b.s.g - a.s.g }[so]; if (f) S.sort(f); else if (so === 'new') S.reverse();
   $('tN').textContent = S.length ? pl(S.length, 'species', 'species') : tr('No birds match. Try clearing a filter.');
   let k = 0; $('tB').replaceChildren();
-  const go = () => { $('tB').insertAdjacentHTML('beforeend', S.slice(k, k += 40).map(l => `<tr><td>${birdName(l.s)}<small><bdi>${esc(R.fam[l.s.fam].name)}</bdi>${l.s.g ? ', ' + grams(l.s.g) : ''}</small></td><td>${day(l.first.date)}</td><td class="wide">${esc(l.first.place)}<small>${esc(land(l.first.co))}</small></td><td>${n(l.ids.size)}</td></tr>`).join('')); $('tM').replaceChildren(); if (k < S.length) { const b = document.createElement('button'); b.textContent = TR`Show 40 more of ${n(S.length - k)}`; b.onclick = go; $('tM').append(b); } };
+  const go = () => { $('tB').insertAdjacentHTML('beforeend', S.slice(k, k += 40).map(l => `<tr><td>${birdName(l.s)}<small><bdi>${esc(R.fam[l.s.fam].name)}</bdi>${l.s.g ? ', ' + grams(l.s.g) : ''}</small></td><td>${day(l.first.date)}<small class="narrow">${esc(l.first.place)}, ${esc(land(l.first.co))}</small></td><td class="wide">${esc(l.first.place)}<small>${esc(land(l.first.co))}</small></td><td>${n(l.ids.size)}</td></tr>`).join('')); $('tM').replaceChildren(); if (k < S.length) { const b = document.createElement('button'); b.textContent = TR`Show 40 more of ${n(S.length - k)}`; b.onclick = go; $('tM').append(b); } };
   go();
 }
 const years = () => { const ks = [...D.Y.keys()], out = []; for (let y = Math.min(...ks); y <= Math.max(...ks); y++) { const v = D.Y.get(y) || { life: [], seen: new Set() }; out.push({ k: y, a: v.life.length, b: v.seen.size, on: () => show(TR`Lifers in ${y}`, [[TR`${pl(v.seen.size, 'species', 'species')} seen, ${v.life.length} new`, v.life.map(liFirst)]]) }); } return out; };
-function charts() { world(); curve(); raceChart(); cols($('yC'), years(), 320); cols($('mC'), MONTHS[lang].map((m, i) => { const l = D.L.filter(x => +x.first.date.slice(5, 7) === i + 1); return { k: m, a: l.length, on: () => show(TR`Lifers in ${m}, all years`, [['', l.map(liFirst)]]) }; }), 150); }
+function charts() { world(); curve(); raceChart(); cols($('yC'), years(), 320)(); cols($('mC'), MONTHS[lang].map((m, i) => { const l = D.L.filter(x => +x.first.date.slice(5, 7) === i + 1); return { k: m, a: l.length, on: () => show(TR`Lifers in ${m}, all years`, [['', l.map(liFirst)]]) }; }), 150); }
 
 /* Bird bingo. A card number always deals the same card, so nothing has to be saved. */
 const TERR = [['', 'The whole world'], ['EU', 'Europe'], ['NA', 'North America'], ['CA', 'Central America and Caribbean'], ['SA', 'South America'], ['AF', 'Africa'], ['AS', 'Asia'], ['OC', 'Australia and Pacific']];
@@ -311,7 +313,7 @@ function bingo() {
   const yr = bMode === 'year' ? y : '', B = score(d, bNo, yr, bReg), win = new Set(B.lines.flat()), TN = TERR.find(x => x[0] === bReg)[1], In = bReg ? tr('in ') + tr(TN) : tr('anywhere');
   $('bR').innerHTML = TERR.map(([k, nm]) => { const c = d.obs.length ? new Set(d.obs.filter(o => !k || territory(o) === k).map(o => o.s)).size : null; return `<button data-r="${k}" aria-pressed="${k === bReg}">${tr(nm)}${c === null ? '' : `<small>${c ? pl(c, 'species', 'species') : tr('No birds yet')}</small>`}</button>`; }).join('');
   $('bAsk').hidden = !!D && !isSample; $('bAskT').textContent = D ? tr('You’re playing with an invented sample birder’s list.') : tr('This card is empty because no list is open yet.'); $('demo3').hidden = !!D; $('bBack').textContent = D ? tr('Back to my dashboard') : tr('Back to start'); $('bBack').href = D ? '#overview' : '#top';
-  $('bSeg').hidden = !y; press('bSeg', bMode); $('bY').textContent = TR`${y} only`; $('bN').value = bNo;
+  $('bSeg').hidden = !y; press('bSeg', bMode); $('bY').textContent = TR`${y} only`; if (+$('bN').value !== bNo) $('bN').value = bNo;
   $('bT').textContent = B.k === 25 ? tr('Full house!') : B.lines.length ? TR`Bingo! ${pl(B.lines.length, 'line')} complete` : B.k > 1 ? tr('No line yet') : tr('A fresh card');
   $('bS').textContent = (D ? TR`${B.k} of 25 squares filled by ${yr ? tr('birds you saw in ') + y : tr('birds you’ve seen')} ${In}. ` : '') + (!B.c.obs.length && D ? TR`Nothing on your list from here${yr ? tr(' that year') : ''}, so call it a wish list. ` : '') + tr('Tap a square to see which birds fill it.');
   const mins = new Map(); LINES.forEach(l => { const m = l.filter(i => !B.on[i]); if (m.length === 1) mins.set(m[0], (mins.get(m[0]) || 0) + 1); });
@@ -405,7 +407,7 @@ async function yearCard(y) { // y is a year, or '' for the whole life list
   write(n(big), 62, 400, `250px ${serif}`, red, 620); write(y && s.life.length ? tr(big === 1 ? 'new lifer' : 'new lifers') : tr('species'), 70, 466, `700 46px ${sans}`, ink, 620);
   [[n(y && s.life.length ? s.sp.length : D.lists.size), tr(y && s.life.length ? 'species seen' : 'checklists')], [n(co.size), tr(co.size === 1 ? 'country' : 'countries')], [pct(fams.size, all), tr('of all bird families')], ...(end ? [[n(end), tr(end === 1 ? 'country endemic' : 'country endemics')]] : [])].forEach(([v, l], i) => { write(v, 70, 590 + i * 122, `700 62px ${sans}`, ink, 300); write(l, 70, 628 + i * 122, `500 32px ${sans}`, ink, 290); });
   if (best && co.size > 1) write(TR`Most lifers: ${land(best[0])}, ${best[1]}`, 1010, 300, `700 34px ${sans}`, ink, 420, 'right');
-  write(SITE, 70, 1296, `700 36px ${sans}`, '#fff', 600); write(y ? TR`Life list: ${n(D.L.length)}` : 'Spoonbill', 1010, 1296, `700 36px ${sans}`, '#fff', 340, 'right');
+  write(SITE, 70, 1296, `700 36px ${sans}`, '#fff', 600); if (y) write(TR`Life list: ${n(D.L.length)}`, 1010, 1296, `700 36px ${sans}`, '#fff', 340, 'right');
   return c;
 }
 async function bingoCard() {
@@ -482,19 +484,19 @@ function rounds(a, b) {
   const L = [[tr('Life list'), a.ids.size, b.ids.size], [TR`Lifers in ${b.y}`, a.yl, b.yl], [TR`Species seen in ${b.y}`, a.ys, b.ys], [tr('Countries'), a.co, b.co], [tr('Bird families'), famCount(a.ids), famCount(b.ids), x => pct(x, F)], [tr('Endemics'), a.end, b.end], [tr('One-bird families'), solo(a.ids), solo(b.ids)]];
   return { L, me: L.filter(r => r[1] > r[2]).length, you: L.filter(r => r[2] > r[1]).length };
 }
-const verdict = (x, name) => x.me > x.you ? TR`You win ${x.me} to ${x.you}` : x.me < x.you ? TR`${name} wins ${x.you} to ${x.me}` : TR`A draw, ${x.me} all`;
+const verdict = (x, name) => x.me > x.you ? TR`You win ${x.me} to ${x.you}` : x.me < x.you ? TR`${name} wins ${x.you} to ${x.me}` : TR`A draw, ${x.me}–${x.you}`;
 function duel() {
-  $('xAsk').hidden = !!D && !isSample; $('demo4').hidden = !!D; $('xMake').hidden = !D; $('xSam').hidden = !D || !isSample; $('xBack').textContent = tr(D ? 'Back to my dashboard' : 'Back to start'); $('xBack').href = D ? '#overview' : '#top';
+  $('xAsk').hidden = !!D && !isSample; $('demo4').hidden = !!D; $('xAskT').hidden = !D; $('xMake').hidden = !D; $('xSam').hidden = !D || !isSample; $('xBack').textContent = tr(D ? 'Back to my dashboard' : 'Back to start'); $('xBack').href = D ? '#overview' : '#top';
   $('xT').textContent = rival ? (D ? TR`You against ${rival.name}` : TR`${rival.name} challenges you`) : tr('Challenge a friend');
   $('xS').textContent = rival && !D ? TR`${rival.name} has ${n(rival.ids.size)} species from ${pl(rival.co, 'country', 'countries')}. Open your eBird file to see who wins. It stays in your browser.` : rival ? tr('Seven rounds, straight from both lists.') : tr('Compare life lists in seven rounds and find out which birds only one of you has.');
   $('xCopy').textContent = tr(window.claude ? 'Copy my challenge code' : 'Copy my challenge link');
   const box = $('xD'); box.hidden = !rival || !D; if (box.hidden) return;
   const me = stats(D, rival.y, tr('You')), x = rounds(me, rival), only = (a, b) => [...a].filter(i => !b.has(i)), theirs = only(rival.ids, me.ids).map(i => R.sp[i]), mine = only(me.ids, rival.ids).map(i => D.life.get(i));
-  box.innerHTML = `<h2>${esc(verdict(x, rival.name))}</h2><div class="who"><span>${tr('You')}</span><span>${esc(rival.name)}</span></div>${x.L.map(([l, a, b, f]) => `<div class="rd"><b class="${a > b ? 'w' : ''}">${f ? f(a) : n(a)}</b><span>${esc(l)}</span><b class="${b > a ? 'w' : ''}">${f ? f(b) : n(b)}</b><i><s style="width:${a + b ? a / (a + b) * 100 : 50}%"></s></i></div>`).join('')}<div class="row"><button class="main" ${act(() => share('duel'))}>${tr('Share the result')}</button><button ${act(() => show(TR`Birds ${rival.name} has and you don’t`, [[pl(theirs.length, 'species', 'species'), theirs.map(s => liPlain(s, s.end ? tr('Endemic to ') + esc(land(s.end)) : esc(R.fam[s.fam].name)))]]))}>${TR`${n(theirs.length)} only they have`}</button><button ${act(() => show(TR`Birds you have and ${rival.name} doesn’t`, [[pl(mine.length, 'species', 'species'), mine.map(liFirst)]]))}>${TR`${n(mine.length)} only you have`}</button></div>`;
+  box.innerHTML = `<h2>${esc(verdict(x, rival.name))}</h2>${theirs.length || mine.length ? '' : `<p style="margin:12px auto 0;text-align:center">${tr('Both lists have exactly the same species.')}</p>`}<div class="who"><span>${tr('You')}</span><span>${esc(rival.name)}</span></div>${x.L.map(([l, a, b, f]) => `<div class="rd"><b class="${a > b ? 'w' : ''}">${f ? f(a) : n(a)}</b><span>${esc(l)}</span><b class="${b > a ? 'w' : ''}">${f ? f(b) : n(b)}</b><i><s style="width:${a + b ? a / (a + b) * 100 : 50}%"></s></i></div>`).join('')}<div class="row"><button class="main" ${act(() => share('duel'))}>${tr('Share the result')}</button><button ${act(() => show(TR`Birds ${rival.name} has and you don’t`, [[pl(theirs.length, 'species', 'species'), theirs.map(s => liPlain(s, s.end ? tr('Endemic to ') + esc(land(s.end)) : esc(R.fam[s.fam].name)))]]))}>${TR`${n(theirs.length)} only they have`}</button><button ${act(() => show(TR`Birds you have and ${rival.name} doesn’t`, [[pl(mine.length, 'species', 'species'), mine.map(liFirst)]]))}>${TR`${n(mine.length)} only you have`}</button></div>`;
 }
 async function duelCard() {
   const { g, c, write } = await sheet('#3b0a22'), me = stats(D, rival.y, $('xN').value.trim().slice(0, 20) || tr('You')), x = rounds(me, rival);
-  write(x.me === x.you ? TR`A draw, ${x.me} all` : TR`${x.me > x.you ? me.name : rival.name}: ${Math.max(x.me, x.you)}–${Math.min(x.me, x.you)}`, 540, 150, head(96), '#ffe6ec', 960, 'center');
+  write(x.me === x.you ? TR`A draw, ${x.me}–${x.you}` : TR`${x.me > x.you ? me.name : rival.name}: ${Math.max(x.me, x.you)}–${Math.min(x.me, x.you)}`, 540, 150, head(96), '#ffe6ec', 960, 'center');
   write(me.name, 70, 262, `700 44px ${SANS}`, '#ffb45e', 440); write(rival.name, 1010, 262, `700 44px ${SANS}`, '#f9b7c3', 440, 'right');
   x.L.forEach(([l, a, b, f], i) => { const y = 350 + i * 122; write(f ? f(a) : n(a), 70, y, `700 54px ${SANS}`, a > b ? '#ffb45e' : '#b98a9a', 240); write(l, 540, y - 6, `500 34px ${SANS}`, '#ffe6ec', 480, 'center'); write(f ? f(b) : n(b), 1010, y, `700 54px ${SANS}`, b > a ? '#f9b7c3' : '#b98a9a', 240, 'right'); const w = a + b ? 940 * a / (a + b) : 470, rt = lang === 'he'; g.fillStyle = '#e8839c'; g.fillRect(70, y + 22, 940, 12); g.fillStyle = '#ffb45e'; g.fillRect(rt ? 1010 - w : 70, y + 22, w, 12); });
   write(tr('Think you can win? Challenge me:'), 540, 1240, `500 34px ${SANS}`, '#f9b7c3', 940, 'center'); write(SITE, 540, 1300, `700 44px ${SANS}`, '#fff', 940, 'center');
@@ -513,15 +515,23 @@ $('xSam').onclick = () => { rival = { name: 'Sam', y: lastYear(D), yl: 51, ys: 1
 
 let saver = null; window.claude?.use?.('downloads').then(x => saver = x, () => {});
 async function share(kind, y) {
-  const c = await (kind === 'bingo' ? bingoCard() : kind === 'duel' ? duelCard() : yearCard(y)), blob = await new Promise(r => c.toBlob(r, 'image/png')), name = kind === 'bingo' ? 'my-bird-bingo.png' : kind === 'duel' ? 'bird-duel.png' : y ? `my-${y}-in-birds.png` : 'my-life-list.png', file = new File([blob], name, { type: 'image/png' }), url = URL.createObjectURL(blob);
+  let blob, file, url; const name = kind === 'bingo' ? 'my-bird-bingo.png' : kind === 'duel' ? 'bird-duel.png' : y ? `my-${y}-in-birds.png` : 'my-life-list.png';
+  const make = async () => { const c = await (kind === 'bingo' ? bingoCard() : kind === 'duel' ? duelCard() : yearCard(y)); blob = await new Promise(r => c.toBlob(r, 'image/png')); file = new File([blob], name, { type: 'image/png' }); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); };
+  await make();
   const ly = lastYear(D), text = kind === 'duel' ? TR`We compared our bird lists. Challenge me:` : kind === 'bingo' ? TR`I’m playing bird bingo with my eBird list. Can you beat my card?` : TR`My birds, according to my eBird list. See yours:`;
   $('dT').textContent = tr('Your image is ready'); const box = $('dB'); box.replaceChildren();
-  box.innerHTML = `${kind === 'year' ? `<div class="seg" style="width:fit-content;margin-bottom:14px"><button data-y="${ly}" aria-pressed="${y === ly}">${ly}</button><button data-y="" aria-pressed="${!y}">${tr('Whole life list')}</button></div>` : ''}<img alt="${esc(tr('Your share image'))}" style="display:block;width:min(100%,400px);margin:auto;border-radius:16px"><div class="row" style="margin-top:16px;justify-content:center"></div><p class="note" style="margin-top:10px;text-align:center">${tr('It shows totals and countries, never your birding spots. On a phone you can also press and hold the image to save it.')}</p>`;
+  box.innerHTML = `${kind === 'year' ? `<div class="seg" style="width:fit-content;margin-bottom:14px"><button data-y="${ly}" aria-pressed="${y === ly}">${ly}</button><button data-y="" aria-pressed="${!y}">${tr('Whole life list')}</button></div>` : ''}<img alt="${esc(tr('Your share image'))}" class="shi"><p class="note" style="margin:10px auto 0;text-align:center">${tr('It shows totals and countries, never your birding spots. On a phone you can also press and hold the image to save it.')}</p><div class="row shr"></div>`;
+  // The name on the image, so whoever gets it knows who sent it. Typing redraws the image in place.
+  let dirty = null; const fresh = async () => { clearTimeout(dirty); dirty = null; await make(); box.querySelector('img').src = url; };
+  if (kind === 'duel') {
+    const l = document.createElement('label'), i = document.createElement('input'); l.style.cssText = 'display:grid;gap:6px;margin-bottom:14px'; l.textContent = tr('Your name on the image'); i.type = 'text'; i.maxLength = 20; i.autocomplete = 'nickname'; i.value = $('xN').value;
+    i.oninput = () => { $('xN').value = i.value; clearTimeout(dirty); dirty = setTimeout(fresh, 250); }; l.append(i); box.prepend(l);
+  }
   box.querySelector('img').src = url; box.querySelectorAll('[data-y]').forEach(b => b.onclick = () => share('year', b.dataset.y));
-  const row = box.querySelector('.row'), add = (label, main, f) => { const b = document.createElement('button'); b.textContent = label; if (main) b.className = 'main'; b.onclick = f; row.append(b); return b; };
+  const row = box.querySelector('.shr'), add = (label, main, f) => { const b = document.createElement('button'); b.textContent = label; if (main) b.className = 'main'; b.onclick = f; row.append(b); return b; };
   const can = !window.claude && navigator.canShare?.({ files: [file] });
-  if (can) add(tr('Share'), true, () => navigator.share({ files: [file], text: `${text} https://${SITE}` }).catch(() => {}));
-  if (!window.claude || saver) { const b = add(tr('Save image'), !can, async () => { if (saver) { try { await saver.save({ filename: name, data: blob }); } catch { b.textContent = tr('Not saved. Press and hold the image instead.'); } } else Object.assign(document.createElement('a'), { href: url, download: name }).click(); }); }
+  if (can) add(tr('Share'), true, async () => { if (dirty) await fresh(); return navigator.share({ files: [file], text: `${text} https://${SITE}` }).catch(() => {}); });
+  if (!window.claude || saver) { const b = add(tr('Save image'), !can, async () => { if (dirty) await fresh(); if (saver) { try { await saver.save({ filename: name, data: blob }); } catch { b.textContent = tr('Not saved. Press and hold the image instead.'); } } else Object.assign(document.createElement('a'), { href: url, download: name }).click(); }); }
   if (!$('dlg').open) $('dlg').showModal(); $('dlg').scrollTop = 0;
 }
 $('shY').onclick = () => share('year', lastYear(D)); $('shB').onclick = () => share('bingo');
@@ -536,7 +546,7 @@ async function setLang(l) {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), xs = []; while (w.nextNode()) if (!/^(STYLE|SCRIPT)$/.test(w.currentNode.parentNode.nodeName)) xs.push(w.currentNode);
   xs.forEach(x => swap(x, () => x.nodeValue, v => x.nodeValue = v));
   document.querySelectorAll('[aria-label],[placeholder]').forEach(e => ['aria-label', 'placeholder'].forEach(a => e.hasAttribute(a) && swap(e.getAttributeNode(a), () => e.getAttribute(a), v => e.setAttribute(a, v))));
-  if (D) { drawn = null; const y = scrollY; if (!view()) { drawn = D; draw(); } scrollTo(0, y); } if (view() === 'bingo') bingo(); if (view() === 'challenge') duel();
+  if (D) { drawn = null; const y = scrollY; if (!view()) { const keep = ['fq', 'fc', 'fy', 'fs'].map(i => [i, $(i).value]); drawn = D; draw(); keep.forEach(([i, v]) => $(i).value = v); table(); } scrollTo(0, y); } if (view() === 'bingo') bingo(); if (view() === 'challenge') duel();
   // Point links to the guide pages at the new language too, since the address stays the same.
   document.querySelectorAll('a[href]:not(.lang)').forEach(a => { if (!a.href.startsWith(BASE)) return; const row = PAGES.find(r => r.includes(a.href.slice(BASE.length).split('#')[0])), to = row?.[['en', 'es', 'he'].indexOf(l)]; if (to) a.href = BASE + to; });
   landing(); mails();
@@ -549,6 +559,7 @@ mails();
 
 /* Views: the landing page, the dashboard and the bingo page (#bingo). They share one document so the open file never has to be stored. */
 let drawn = null;
+let shown = 'landing';
 const VIEWS = { bingo: 'bpage', challenge: 'cpage' };
 const view = () => location.hash.slice(1) in VIEWS ? location.hash.slice(1) : '';
 async function route() {
@@ -556,6 +567,7 @@ async function route() {
   if (h.startsWith('vs=')) { const code = h; history.replaceState(null, '', location.pathname + location.search + '#challenge'); h = 'challenge'; await accept(code); }
   const v = h in VIEWS ? h : '';
   $('bpage').hidden = v !== 'bingo'; $('cpage').hidden = v !== 'challenge'; $('landing').hidden = !!v || !!D; $('dash').hidden = !!v || !D;
+  const now = v ? VIEWS[v] : D ? 'dash' : 'landing'; if (now !== shown) { if (shown) { $(now).tabIndex = -1; $(now).focus({ preventScroll: true }); } shown = now; } // so Tab goes on from the top of what just opened
   if (v) { scrollTo({ top: 0, behavior: 'instant' }); return void ref.then(() => v === 'bingo' ? bingo() : duel(), () => { $(v === 'bingo' ? 'bS' : 'xS').textContent = tr('The bird reference list didn’t load. Check your connection and reload the page.'); }); }
   if (h === 'get' && D) { leave(); }
   if (D && drawn !== D) { drawn = D; draw(); }
@@ -571,7 +583,7 @@ if (/^https:\/\//.test(COFFEE_URL)) document.querySelectorAll('.coffee').forEach
 else document.querySelectorAll('.coffee,.tip').forEach(a => a.hidden = true);
 
 /* Moving between the landing page and the dashboard */
-const say = (t, bad) => { $('msg').hidden = !t; $('msg').textContent = t || ''; if (bad) { leave(); $('bpage').hidden = $('cpage').hidden = true; if (location.hash) history.replaceState(null, '', location.pathname + location.search); $('drop').scrollIntoView({ block: 'center' }); } };
+const say = (t, bad) => { $('msg').hidden = !t; $('msg').textContent = t || ''; if (bad) { leave(); shown = 'landing'; $('bpage').hidden = $('cpage').hidden = true; if (location.hash) history.replaceState(null, '', location.pathname + location.search); $('drop').scrollIntoView({ block: 'center' }); } };
 function leave() { D = drawn = null; cache.clear(); $('dash').hidden = true; $('landing').hidden = false; $('file').value = ''; ['title', 'kp', 'curve', 'yC', 'mC', 'map', 'cL', 'pL', 'eL', 'fL', 'mono', 'odd', 'mb', 'kp', 'scale', 'tB', 'big', 'small', 'cap', 'dB'].forEach(i => $(i).replaceChildren()); Object.keys(acts).forEach(k => delete acts[k]); }
 async function open(getText, sample) {
   say(tr('Reading your birds…'));
@@ -598,6 +610,7 @@ $('cSeg').onclick = e => { const v = e.target.dataset.v; if (v) { cMode = v; cou
 $('fSeg').onclick = e => { const v = e.target.dataset.v; if (v) { fMode = v; fAll = false; families(); } };
 $('bSeg').onclick = e => { const v = e.target.dataset.v; if (v) { bMode = v; bingo(); } };
 $('bNew').onclick = () => { bNo = 1 + Math.floor(Math.random() * 999); bingo(); };
+$('bN').oninput = () => { const v = +$('bN').value; if (Number.isInteger(v) && v > 0 && v < 10000 && v !== bNo) { bNo = v; bingo(); } };
 $('bN').onchange = () => { bNo = Math.min(9999, Math.max(1, Math.round(+$('bN').value) || 1)); bingo(); };
 ['fq', 'fc', 'fy', 'fs'].forEach(i => $(i).oninput = table);
 let lw = innerWidth; addEventListener('resize', () => { if (D && !$('dash').hidden && innerWidth !== lw) { lw = innerWidth; charts(); } });
