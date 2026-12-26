@@ -68,10 +68,10 @@ for l in LG:
 # ---- articles
 CSS=''':root{color-scheme:light dark;--bg:light-dark(#fff,#1f0512);--ink:light-dark(#3b0a22,#ffe6ec);--soft:light-dark(#79495c,#d3a3b2);--pink:light-dark(#f9b7c3,#57122f);--blush:light-dark(#fdeaed,#320a1e);--line:light-dark(#efcdd5,#5a2039);--red:light-dark(#cf1743,#ff6685);--on:light-dark(#fff,#2a0616)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,Heebo,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Gloock,"Frank Ruhl Libre",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,54px);max-width:18em}h2{font-size:clamp(25px,3vw,34px);margin:44px 0 12px}h3{margin:26px 0 6px;font-size:19px}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,"Noto Sans Hebrew",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Gloock,Rubik,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}:lang(he) :is(h1,h2,h3){font-family:Rubik,"Noto Sans Hebrew",sans-serif}:lang(he) :where(h1,h2,h3){font-weight:700}h1{font-size:clamp(34px,5vw,54px);max-width:18em}h2{font-size:clamp(25px,3vw,34px);margin:44px 0 12px}h3{margin:26px 0 6px;font-size:19px}
 p,li{max-width:68ch}a{color:inherit;text-underline-offset:3px}.in{max-width:1000px;margin:auto}header,main,footer{padding:18px max(5vw,16px)}
-header{background:var(--pink);padding-bottom:clamp(32px,5vw,60px)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:34px}.logo{display:inline-flex;align-items:center;gap:.35em}.mark{width:1.2em;height:1.2em;flex:none}.logo{font:400 24px Gloock,"Frank Ruhl Libre",Georgia,serif;text-decoration:none}.lede{font-size:20px;margin:16px 0 0}
+header{background:var(--pink);padding-bottom:clamp(32px,5vw,60px)}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:34px}.logo{display:inline-flex;align-items:center;gap:.35em}.mark{width:1.2em;height:1.2em;flex:none}.logo{font:400 24px Gloock,Rubik,Georgia,serif;text-decoration:none}.lede{font-size:20px;margin:16px 0 0}
 main{padding-bottom:64px}.btn{display:inline-flex;align-items:center;min-height:44px;padding:11px 20px;border-radius:99px;background:var(--red);color:var(--on);font-weight:700;text-decoration:none}.cta{background:var(--blush);border-radius:22px;padding:26px;margin:48px 0 0;display:grid;gap:12px;justify-items:start}.cta h2{margin:0}.cta p{margin:0}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:16px}th{text-align:start;font-size:14px;color:var(--soft)}td,th{padding-block:10px;padding-inline:0 14px;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;color:var(--soft)}
 ol.s{padding:0;list-style:none;counter-reset:s}ol.s>li{counter-increment:s;padding-block:4px 18px;padding-inline:54px 0;position:relative}ol.s>li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;font-weight:700}
@@ -158,7 +158,9 @@ page('cmp','he','השוואת כלי סטטיסטיקה ל-eBird','השוואה 
 U1='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212'; U2='U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF'
 fc=''.join(f"@font-face{{font-family:{n};src:url(fonts/{n.lower()}-{s}.woff2) format('woff2');font-weight:{w};font-display:swap;unicode-range:{u}}}\n" for n,w in(('Gloock','400'),('Figtree','300 900')) for s,u in(('latin',U1),('latin-ext',U2)))
 U3='U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F'
-fc+=f"@font-face{{font-family:'Frank Ruhl Libre';src:url(fonts/frank-hebrew.woff2) format('woff2');font-weight:400;font-display:swap;unicode-range:{U3}}}\n@font-face{{font-family:Heebo;src:url(fonts/heebo-hebrew.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:{U3}}}\n"
+# Hebrew: Rubik for titles (with its Latin, so numbers in Hebrew titles match), Noto Sans Hebrew for text.
+fc+=''.join(f"@font-face{{font-family:Rubik;src:url(fonts/rubik-{s}.woff2) format('woff2');font-weight:300 900;font-display:swap;unicode-range:{u}}}\n" for s,u in(('latin',U1),('latin-ext',U2),('hebrew',U3)))
+fc+=f"@font-face{{font-family:'Noto Sans Hebrew';src:url(fonts/noto-sans-hebrew.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:{U3}}}\n"
 for d in(D,):
     for f in os.listdir('assets/fonts'): shutil.copy('assets/fonts/'+f,d+'/fonts')
     open(d+'/fonts.css','w',encoding='utf-8',newline='\n').write(fc); open(d+'/page.css','w',encoding='utf-8',newline='\n').write(CSS)

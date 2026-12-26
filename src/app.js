@@ -384,11 +384,13 @@ const BIRD = [ // the spoonbill from the landing page: path, colour, stroke widt
   ['M204 112C160 134 124 182 98 218C66 222 40 250 48 278C58 304 98 296 110 266C116 250 112 242 118 234C146 202 172 170 212 152Z', '#8d937c', 0], ['M190 130C156 156 128 194 106 228C84 234 64 252 66 270', '#c4c9ae', 6],
   ['M178 128C180 104 206 94 228 104C250 114 250 146 228 154C206 160 182 152 178 128Z', '#cdd19c', 0], ['M232 106C250 116 250 146 230 154', '#3b0a22', 7], ['M200 124a8 8 0 1 0 16 0a8 8 0 1 0 -16 0', '#cf1743', 0], ['M204.5 124a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0', '#2a0616', 0]
 ];
-const SERIF = 'Gloock, "Frank Ruhl Libre", Georgia, serif', SANS = 'Figtree, Heebo, sans-serif';
+const SERIF = 'Gloock, Rubik, Georgia, serif', SANS = 'Figtree, "Noto Sans Hebrew", sans-serif';
+// Titles on share images: Gloock, or bold Rubik in Hebrew, as on the page.
+const head = px => lang === 'he' ? `700 ${px}px Rubik, "Noto Sans Hebrew", sans-serif` : `${px}px ${SERIF}`;
 async function sheet(bg) {
   await Promise.all([document.fonts.load('80px Gloock'), document.fonts.load('700 40px Figtree'), document.fonts.load('500 40px Figtree')]).catch(() => {});
   const c = Object.assign(document.createElement('canvas'), { width: 1080, height: 1350 }), g = c.getContext('2d'); g.fillStyle = bg; g.fillRect(0, 0, 1080, 1350);
-  const rtl = lang === 'he'; if (rtl) await Promise.all(['80px "Frank Ruhl Libre"', '700 40px Heebo', '500 40px Heebo'].map(f => document.fonts.load(f, 'א'))).catch(() => {});
+  const rtl = lang === 'he'; if (rtl) await Promise.all(['700 80px Rubik', '700 40px "Noto Sans Hebrew"', '500 40px "Noto Sans Hebrew"'].map(f => document.fonts.load(f, 'א'))).catch(() => {});
   const write = (s, x, y, font, color, width, align) => { g.fillStyle = color; g.direction = rtl ? 'rtl' : 'ltr'; if (rtl) x = 1080 - x; g.textAlign = (align === 'right') === rtl ? 'left' : 'right'; if (align === 'center') g.textAlign = 'center'; let z = +font.match(/(\d+)px/)[1]; do { g.font = font.replace(/\d+px/, z + 'px'); z -= 2; } while (width && z > 18 && g.measureText(s).width > width); g.fillText(s, x, y); };
   return { c, g, write, rtl };
 }
@@ -398,7 +400,7 @@ async function yearCard(y) { // y is a year, or '' for the whole life list
   g.save(); if (rtl) { g.translate(1080, 0); g.scale(-1, 1); } g.fillStyle = '#ffd59a'; g.beginPath(); g.arc(760, 905, 290, 0, 7); g.fill();
   g.fillStyle = '#eb96a8'; g.fill(new Path2D('M0 1150C240 1105 420 1130 620 1112S960 1080 1080 1124V1350H0Z')); g.fillStyle = '#c9506f'; g.fill(new Path2D('M0 1200C260 1172 520 1196 760 1184S1010 1172 1080 1186V1350H0Z'));
   g.save(); g.translate(372, 530); g.scale(1.18, 1.18); g.lineCap = g.lineJoin = 'round'; for (const [d, col, w] of BIRD) { const p = new Path2D(d); if (w) { g.strokeStyle = col; g.lineWidth = w; g.stroke(p); } else { g.fillStyle = col; g.fill(p); } } g.restore(); g.restore();
-  write(y ? TR`My ${y} in birds` : tr('My life list'), 70, 150, `88px ${serif}`, ink, 940);
+  write(y ? TR`My ${y} in birds` : tr('My life list'), 70, 150, head(88), ink, 940);
   const big = y && s.life.length ? s.life.length : s.sp.length;
   write(n(big), 62, 400, `250px ${serif}`, red, 620); write(y && s.life.length ? tr(big === 1 ? 'new lifer' : 'new lifers') : tr('species'), 70, 466, `700 46px ${sans}`, ink, 620);
   [[n(y && s.life.length ? s.sp.length : D.lists.size), tr(y && s.life.length ? 'species seen' : 'checklists')], [n(co.size), tr(co.size === 1 ? 'country' : 'countries')], [pct(fams.size, all), tr('of all bird families')], ...(end ? [[n(end), tr(end === 1 ? 'country endemic' : 'country endemics')]] : [])].forEach(([v, l], i) => { write(v, 70, 590 + i * 122, `700 62px ${sans}`, ink, 300); write(l, 70, 628 + i * 122, `500 32px ${sans}`, ink, 290); });
@@ -408,7 +410,7 @@ async function yearCard(y) { // y is a year, or '' for the whole life list
 }
 async function bingoCard() {
   const y = bMode === 'year' ? lastYear(D) : '', B = score(D, bNo, y, bReg), win = new Set(B.lines.flat()), { c, g, write, rtl } = await sheet('#3b0a22'), sans = SANS, T0 = tr(TERR.find(x => x[0] === bReg)[1]);
-  write(B.k === 25 ? tr('Full house!') : B.lines.length ? TR`Bingo! ${pl(B.lines.length, 'line')}` : tr('My bird bingo'), 60, 130, `84px ${SERIF}`, '#ffe6ec', 960);
+  write(B.k === 25 ? tr('Full house!') : B.lines.length ? TR`Bingo! ${pl(B.lines.length, 'line')}` : tr('My bird bingo'), 60, 130, head(84), '#ffe6ec', 960);
   write(TR`${T0}${y ? ' ' + y : ''}, card ${bNo}: ${B.k} of 25 squares`, 60, 190, `500 36px ${sans}`, '#f9b7c3', 960);
   B.cells.forEach((x, i) => {
     const X = 60 + (rtl ? 4 - i % 5 : i % 5) * 194, Y = 232 + Math.floor(i / 5) * 194; g.fillStyle = win.has(i) ? '#ffb45e' : B.on[i] ? '#f9b7c3' : '#5a2039'; g.beginPath(); g.roundRect(X, Y, 184, 184, 24); g.fill();
@@ -492,7 +494,7 @@ function duel() {
 }
 async function duelCard() {
   const { g, c, write } = await sheet('#3b0a22'), me = stats(D, rival.y, $('xN').value.trim().slice(0, 20) || tr('You')), x = rounds(me, rival);
-  write(x.me === x.you ? TR`A draw, ${x.me} all` : TR`${x.me > x.you ? me.name : rival.name}: ${Math.max(x.me, x.you)}–${Math.min(x.me, x.you)}`, 540, 150, `96px ${SERIF}`, '#ffe6ec', 960, 'center');
+  write(x.me === x.you ? TR`A draw, ${x.me} all` : TR`${x.me > x.you ? me.name : rival.name}: ${Math.max(x.me, x.you)}–${Math.min(x.me, x.you)}`, 540, 150, head(96), '#ffe6ec', 960, 'center');
   write(me.name, 70, 262, `700 44px ${SANS}`, '#ffb45e', 440); write(rival.name, 1010, 262, `700 44px ${SANS}`, '#f9b7c3', 440, 'right');
   x.L.forEach(([l, a, b, f], i) => { const y = 350 + i * 122; write(f ? f(a) : n(a), 70, y, `700 54px ${SANS}`, a > b ? '#ffb45e' : '#b98a9a', 240); write(l, 540, y - 6, `500 34px ${SANS}`, '#ffe6ec', 480, 'center'); write(f ? f(b) : n(b), 1010, y, `700 54px ${SANS}`, b > a ? '#f9b7c3' : '#b98a9a', 240, 'right'); const w = a + b ? 940 * a / (a + b) : 470, rt = lang === 'he'; g.fillStyle = '#e8839c'; g.fillRect(70, y + 22, 940, 12); g.fillStyle = '#ffb45e'; g.fillRect(rt ? 1010 - w : 70, y + 22, w, 12); });
   write(tr('Think you can win? Challenge me:'), 540, 1240, `500 34px ${SANS}`, '#f9b7c3', 940, 'center'); write(SITE, 540, 1300, `700 44px ${SANS}`, '#fff', 940, 'center');

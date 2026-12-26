@@ -53,4 +53,4 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 
 ## Credits
 
-eBird/Clements taxonomy 2026; AVONET (CC BY 4.0) with BirdLife range maps; AviList (CC BY 4.0); Natural Earth. Fonts under the SIL Open Font License: Gloock, Figtree, Frank Ruhl Libre, Heebo.
+eBird/Clements taxonomy 2026; AVONET (CC BY 4.0) with BirdLife range maps; AviList (CC BY 4.0); Natural Earth. Fonts under the SIL Open Font License: Gloock, Figtree, Rubik, Noto Sans Hebrew.
