@@ -28,7 +28,7 @@ Address: https://spoonbill.liaguttman.com (GitHub Pages, served from `docs/` on 
 5. Check changes at phone width and in Hebrew.
 6. Don't reorder species in `data/ref.json`. Challenge links number species by their position. If the list changes, raise `TAXA` in `app.js`.
 7. Don't use eBird or Cornell logos or imply they endorse the site.
-8. Hebrew wording, from Lia: always "ציפורים", never "עופות" or "עוף" (and mind the feminine agreement). The plural of lifer is "לייפרז", never "לייפרים".
+8. Hebrew wording, from Lia: always "ציפורים", never "עופות" or "עוף" (and mind the feminine agreement). The plural of lifer is "לייפרז", never "לייפרים". Life list is "רשימת הלייפרז". A checklist is "תצפית", as on eBird's Hebrew site (published lists of endemics stay "רשימות"). "ציפורים" and "מינים" are interchangeable. "טרם נצפה", not "עוד לא נצפה".
 9. Hebrew bird names come from eBird first, then Hebrew Wikipedia, and otherwise stay in English. Never invent one. Species are in `data/names-he.json` (refresh with `python3 tools/names_he.py`), families in `he.js` `fam`. Bird names in bingo squares follow the same rule. Lia's exception: a hummingbird is always "יונק דבש" (plural "יונקי דבש"), never "קוליברי".
 10. eBird's download page: the menu item is "Download My Data", "Descargar mis datos" or "הורדת הנתונים שלי". The button is "Request My Observations" in English and Hebrew, and "Solicitar mis observaciones" in Spanish.
 

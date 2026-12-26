@@ -7,6 +7,8 @@ const COFFEE_URL = '';
 
 // Spanish lives in es.js and Hebrew in he.js, keyed by the English text. TR`...` looks a template up; tr('...') a plain string.
 const BASE = new URL('.', document.currentScript.src).href;
+// The guide pages in English, Spanish and Hebrew. build.py fills this in from its SLUG table.
+const PAGES = /*PAGES*/[];
 const PACK = { es: window.ES || { ui: {}, fam: {} }, he: window.HE || { ui: {}, fam: {} } };
 let lang = PACK[document.documentElement.lang] ? document.documentElement.lang : 'en';
 const tr = s => PACK[lang]?.ui[s] || s;
@@ -141,7 +143,7 @@ function paged(box, items, size) {
 }
 function show(title, groups) {
   $('dT').textContent = title; $('dB').replaceChildren();
-  groups.forEach(([h, items]) => { if (!items.length) return; if (h) { const e = document.createElement('p'); e.innerHTML = `<b>${esc(h)}</b>`; e.style.marginTop = '14px'; $('dB').append(e); } const b = document.createElement('div'); $('dB').append(b); paged(b, items, 60); });
+  groups.forEach(([h, items]) => { if (!items.length) return; if (h) { const e = document.createElement('p'); e.innerHTML = h.html || `<b>${esc(h)}</b>`; e.style.marginTop = '14px'; $('dB').append(e); } const b = document.createElement('div'); $('dB').append(b); paged(b, items, 60); });
   $('dlg').showModal(); $('dlg').scrollTop = 0;
 }
 $('dX').onclick = () => $('dlg').close();
@@ -359,7 +361,7 @@ function draw() {
   const once = D.L.filter(l => l.ids.size === 1), most = [...D.L].sort((a, b) => b.ids.size - a.ids.size)[0], lost = D.L.filter(l => l.ids.size >= 3).sort((a, b) => a.last.date < b.last.date ? -1 : 1).slice(0, 40), thr = D.L.filter(l => /^(VU|EN|CR)$/.test(l.s.iucn)), T = { VU: tr('Vulnerable'), EN: tr('Endangered'), CR: tr('Critically endangered') }, bd = [...D.days].sort((a, b) => b[1].seen.size - a[1].seen.size)[0], bl = [...D.days].sort((a, b) => b[1].life - a[1].life)[0];
   const odd = [[pl(once.length, 'one-timer'), tr('Birds you’ve reported on a single checklist and never since.'), () => show(tr('Seen only once'), [['', [...once].reverse().map(liFirst)]])],
     [nameOf(most.s), TR`Your most faithful bird, on ${pl(most.ids.size, 'checklist')}.`, () => show(nameOf(most.s), [['', [liFirst(most)]]])],
-    [pl(thr.length, 'threatened species', 'threatened species'), tr('Birds on your list classed as vulnerable, endangered or critically endangered.'), () => show(tr('Threatened birds on your list'), ['CR', 'EN', 'VU'].map(t => [T[t], thr.filter(l => l.s.iucn === t).map(liFirst)]))],
+    [pl(thr.length, 'threatened species', 'threatened species'), tr('Birds on your list classed as vulnerable, endangered or critically endangered.'), () => show(tr('Threatened birds on your list'), ['CR', 'EN', 'VU'].map(t => [{ html: `<span class="iucn ${t}" lang="en">${t}</span><b>${esc(T[t])}</b>` }, thr.filter(l => l.s.iucn === t).map(liFirst)]))],
     [day(bd[0]), TR`Your biggest day: ${pl(bd[1].seen.size, 'species', 'species')} in ${the(bd[1].o.co)}.`, () => show(TR`Your biggest day: ${day(bd[0])}`, [['', [...bd[1].seen].map(i => liPlain(R.sp[i], D.life.get(i).first.date === bd[0] ? tr('Lifer') : ''))]])],
     [day(bl[0]), TR`The day with the most lifers: ${bl[1].life}, in ${the(bl[1].o.co)}.`, () => show(TR`Lifers on ${day(bl[0])}`, [['', D.L.filter(l => l.first.date === bl[0]).map(liFirst)]])]];
   if (lost.length) odd.push([nameOf(lost[0].s), TR`A bird you used to see and haven’t since ${day(lost[0].last.date)}.`, () => show(tr('Birds you’ve lost touch with'), [[tr('Seen three times or more, longest absence first'), lost.map(l => liPlain(l.s, tr('Last seen ') + day(l.last.date)))]])]);
@@ -533,6 +535,8 @@ async function setLang(l) {
   xs.forEach(x => swap(x, () => x.nodeValue, v => x.nodeValue = v));
   document.querySelectorAll('[aria-label],[placeholder]').forEach(e => ['aria-label', 'placeholder'].forEach(a => e.hasAttribute(a) && swap(e.getAttributeNode(a), () => e.getAttribute(a), v => e.setAttribute(a, v))));
   if (D) { drawn = null; const y = scrollY; if (!view()) { drawn = D; draw(); } scrollTo(0, y); } if (view() === 'bingo') bingo(); if (view() === 'challenge') duel();
+  // Point links to the guide pages at the new language too, since the address stays the same.
+  document.querySelectorAll('a[href]:not(.lang)').forEach(a => { if (!a.href.startsWith(BASE)) return; const row = PAGES.find(r => r.includes(a.href.slice(BASE.length).split('#')[0])), to = row?.[['en', 'es', 'he'].indexOf(l)]; if (to) a.href = BASE + to; });
   landing(); mails();
 }
 document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', e => { if (D || window.claude) { e.preventDefault(); setLang(a.dataset.l); } }));
